@@ -170,7 +170,7 @@ const BabyCard: React.FC<BabyCardProps> = ({ baby }) => {
                       <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">{vital.label}</span>
                     </div>
                     <p className={cn('text-xl font-bold tabular-nums', getStatusStyles(vitalStatus))}>
-                      {vital.value}
+                      {formatVitalValue(vital.value as number)}
                       <span className="text-xs font-medium text-muted-foreground ml-1">{vital.unit}</span>
                     </p>
                   </div>
