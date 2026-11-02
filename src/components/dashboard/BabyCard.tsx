@@ -4,7 +4,7 @@ import { useData, Baby, VitalSigns } from '@/contexts/DataContext';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Heart, Thermometer, Wind, Activity, ChevronRight, Bell, BellOff, Bed, Waves } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn, formatVitalValue } from '@/lib/utils';
 
 interface BabyCardProps {
   baby: Baby;
