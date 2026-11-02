@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Activity, Heart, Thermometer, Wind, Wifi, WifiOff, Clock, RefreshCw, Droplets, Box } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { formatVitalValue } from '@/lib/utils';
 import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart,
 } from 'recharts';
@@ -311,7 +312,7 @@ const VitalCard: React.FC<{
       <CardContent className="pb-4">
         <div className="flex items-baseline gap-1">
           <span className={`text-4xl font-bold tabular-nums ${isOffline ? 'text-muted-foreground' : isOutOfRange ? 'text-status-critical' : 'text-foreground'}`}>
-            {isOffline ? '--' : value}
+            {formatVitalValue(value)}
           </span>
           <span className="text-lg text-muted-foreground">{unit}</span>
         </div>

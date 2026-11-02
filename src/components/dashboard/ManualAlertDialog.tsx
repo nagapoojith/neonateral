@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { logError } from '@/lib/logger';
+import { formatVitalValue } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -289,7 +290,7 @@ const ManualAlertDialog: React.FC<ManualAlertDialogProps> = ({
                 </div>
                 <div className="text-center p-2 rounded-lg bg-background">
                   <Thermometer className="w-4 h-4 mx-auto text-orange-500 mb-1" />
-                  <p className="text-sm font-bold text-foreground">{vitals.temperature || '—'}°</p>
+                  <p className="text-sm font-bold text-foreground">{formatVitalValue(vitals.temperature)}°</p>
                   <p className="text-[10px] text-muted-foreground">Temp</p>
                 </div>
                 <div className="text-center p-2 rounded-lg bg-background">
